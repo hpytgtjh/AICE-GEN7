@@ -4,7 +4,7 @@ const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 const key='wise-gen:'+location.pathname;
 let done={};
 try {done=JSON.parse(localStorage.getItem(key))||{}} catch {}
-const id=(i,j)=>i===0?'prompt-v2-'+j:i+'-'+j;
+const id=(i,j)=>i===0?'prompt-v2-'+j:'work-v1-'+i+'-'+j;
 const editor='<a class="editor" href="https://markdown.kr/" target="_blank" rel="noopener noreferrer">마크다운 실습 사이트 바로가기 ↗</a>';
 const count=i=>lessons[i].tasks.filter((_,j)=>done[id(i,j)]).length;
 const idx=i=>String(i+1).padStart(2,'0');
@@ -15,6 +15,7 @@ function render(){
   const total=lessons.reduce((n,x)=>n+x.tasks.length,0);
   const finished=lessons.reduce((n,_,k)=>n+count(k),0);
   document.title=(l?l.title:classroom.title)+' · WISE EDU';
+  if(l && i>0){room(i,0);window.scrollTo(0,0);return}
   main.innerHTML=!l?`
     <section class="hero"><small>WISE EDU &nbsp; / &nbsp; AICE GENERATIVE</small>
     <h1>${escapeText(classroom.title)}</h1><p>${escapeText(classroom.notice)}</p>
